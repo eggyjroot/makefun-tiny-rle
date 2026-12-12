@@ -5,3 +5,6 @@ for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
   writeFileSync(path.split('in').join('out'), readFileSync(path, 'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g,$=>$.length+$[0]));
 }
+///
+////
+////
