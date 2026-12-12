@@ -3,7 +3,7 @@ import { join, dirname, basename, resolve } from 'node:path';
 const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
-  const out = path.split('in').join('out');
+  const file = path.split('in').join('out');
   const text = readFileSync(path, 'utf8').split('\n').slice(1).join('\n');
-  writeFileSync(out, text.replace(/(.)\1*/g,$=>$.length+$[0]));
+  writeFileSync(file, text.replace(/(.)\1*/g,$=>$.length+$[0]));
 }
